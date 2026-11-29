@@ -27,6 +27,9 @@ const LINUX_ASSET: &str = "scriibe-linux-x64.zip";
 const LINUX_PROGRAM: &str = "scriibe";
 /// Le programme à l'intérieur de `Scriibe.app`, et l'identifiant que `tools/faire_app_macos.sh` donne à l'application.
 const MAC_PROGRAM: &str = "Contents/MacOS/Scriibe";
+/// Relance Mac : attend la fin du processus `$1`, puis rouvre l'application `$2` comme un double-clic. `-n` et la pause : sans eux `open`
+/// réactive parfois l'instance qui vient de s'éteindre (encore connue de LaunchServices) et rien ne démarre (essai du lot 1, 29/11/2026).
+pub const MAC_RELAUNCH: &str = r#"while kill -0 "$1" 2>/dev/null; do sleep 0.2; done; sleep 0.5; exec /usr/bin/open -n "$2""#;
 const MAC_BUNDLE_ID: &str = "fr.scriibe.app";
 
 /// Le système dont on cherche le fichier dans la Release.
@@ -818,7 +821,7 @@ fn revert_at(data: &Path, target: &Path, running: &str, log: &dyn Log) -> Result
 /// (`open` réactiverait sinon l'instance qui s'en va) ; ailleurs, le programme lui-même.
 pub fn launch_reverted(launch: &Path, wait_pid: u32) -> std::io::Result<()> {
     if is_bundle(launch) {
-        let script = r#"while kill -0 "$1" 2>/dev/null; do sleep 0.2; done; exec /usr/bin/open "$2""#;
+        let script = MAC_RELAUNCH;
         return std::process::Command::new("/bin/sh").args(["-c", script, "sh", &wait_pid.to_string()]).arg(launch).spawn().map(|_| ());
     }
     std::process::Command::new(launch).arg(crate::commands::RESTARTED).spawn().map(|_| ())
