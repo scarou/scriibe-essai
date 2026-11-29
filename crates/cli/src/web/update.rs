@@ -92,7 +92,9 @@ pub fn program_path() -> std::io::Result<PathBuf> {
 fn original_program(exe: PathBuf) -> PathBuf {
     let name = exe.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
     let original = name.strip_suffix(" (deleted)").unwrap_or(&name);
-    let original = original.strip_suffix(".old").unwrap_or(original);
+    // `.old` : la version mise de côté après une mise à jour ; `.reinstall` : l'ancienne copie mise de côté par une réinstallation (Linux suit
+    // le renommage du fichier en cours : sans cela la relance repartait de `scriibe.reinstall`, supprimé au lancement suivant).
+    let original = original.strip_suffix(".old").or_else(|| original.strip_suffix(".reinstall")).unwrap_or(original);
     if original == name {
         exe
     } else {
@@ -1044,6 +1046,8 @@ mod tests {
         let at = |p: &str| original_program(PathBuf::from(p));
         assert_eq!(at("/home/moi/scriibe/scriibe.old"), PathBuf::from("/home/moi/scriibe/scriibe"));
         assert_eq!(at("/home/moi/scriibe/scriibe.old (deleted)"), PathBuf::from("/home/moi/scriibe/scriibe"));
+        assert_eq!(at("/home/moi/scriibe/scriibe.reinstall"), PathBuf::from("/home/moi/scriibe/scriibe"));
+        assert_eq!(at("/home/moi/scriibe/scriibe.reinstall (deleted)"), PathBuf::from("/home/moi/scriibe/scriibe"));
         assert_eq!(at("/home/moi/scriibe/scriibe"), PathBuf::from("/home/moi/scriibe/scriibe"));
         assert_eq!(at("C:\\scriibe\\scriibe.exe"), PathBuf::from("C:\\scriibe\\scriibe.exe"));
     }
