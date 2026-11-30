@@ -243,6 +243,10 @@ impl TrialCandidate {
     }
 }
 
+/*
+// ESSAI (dépôt d'essai seulement) : le manifeste annonce le schéma 1, le code lit toujours le schéma 2.
+pub const SETTINGS_SCHEMA: u64 = 1;
+*/
 /// La version du fichier de réglages que cette version de Scriibe sait lire et écrire. Un fichier plus récent est refusé (jamais
 /// réécrit : la sauvegarde suivante lui ferait perdre ce que Scriibe ne comprend pas) ; un fichier sans numéro est de la version 1.
 ///
