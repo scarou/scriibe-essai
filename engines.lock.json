@@ -10,9 +10,8 @@
         "windows-x64": {
           "cpu": {
             "name": "whisper-bin-x64.zip",
-            "from": "ggml-org",
-            "size": 9168428,
-            "sha256": "ecca07b277d943e9b9f4712856a144b857271a6b333104e511e1988e80db582b",
+            "from": "ci",
+            "workflow": "release-moteurs.yml",
             "root": "Release",
             "requiredOptions": [
               "--model",
