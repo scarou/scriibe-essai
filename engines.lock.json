@@ -3,15 +3,16 @@
   "engines": {
     "whisper": {
       "lifecycle": "Server",
-      "version": "b5907-casse",
+      "version": "b5907",
       "upstream": "ggml-org/whisper.cpp",
       "commit": "5eaee0cc9024eb9e9a99469199920c8b7f5cb9ec",
       "files": {
         "windows-x64": {
           "cpu": {
             "name": "whisper-bin-x64.zip",
-            "from": "ci",
-            "workflow": "release-moteurs.yml",
+            "from": "ggml-org",
+            "size": 9168428,
+            "sha256": "ecca07b277d943e9b9f4712856a144b857271a6b333104e511e1988e80db582b",
             "root": "Release",
             "requiredOptions": [
               "--model",
