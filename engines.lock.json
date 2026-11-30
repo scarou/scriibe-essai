@@ -3,7 +3,7 @@
   "engines": {
     "whisper": {
       "lifecycle": "Server",
-      "version": "b5907",
+      "version": "b5907-casse",
       "upstream": "ggml-org/whisper.cpp",
       "commit": "5eaee0cc9024eb9e9a99469199920c8b7f5cb9ec",
       "files": {
