@@ -190,7 +190,18 @@ pub fn installer(app: Arc<App>) -> downloads::EngineInstaller {
             &free,
             &io,
         )? {
-            Some(_) => {}
+            Some(_) => {
+                // Mise en service par le bouton : le programme que le serveur lancera à la prochaine dictée change tout de suite (sans cela
+                // il restait l'ancien jusqu'au prochain lancement de Scriibe : essai réel du 15/12, C3 tâche 8).
+                if let Some(folder) = managed::folder_name(&install.engine.version, &install.variant) {
+                    let program = engines.join(&install.id).join(folder).join(program_name(&install.id));
+                    if install.id == "whisper" {
+                        app.whisper.shared_binary().set(program, Origin::Managed);
+                    } else {
+                        app.llama.launcher().shared_binary().set(program, Origin::Managed);
+                    }
+                }
+            }
             None => log.write(&format!("moteurs: {} {} est déjà en service", install.id, install.folder)),
         }
         Ok(())
