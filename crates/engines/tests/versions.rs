@@ -334,6 +334,13 @@ fn a_kept_folder_that_no_longer_passes_is_never_replaced_silently() {
     assert!(err.contains("pas remplacé"), "{err}");
     assert_eq!(*calls.fetched.borrow(), 0);
     assert_eq!(std::fs::read(engines.join("llama/b1-cpu/llama-server")).unwrap(), b"modifie", "gardé tel quel pour examen");
+    // Installé avant les marques (aucune marque) : rien à examiner, la réinstallation demandée le remplace par le zip vérifié.
+    std::fs::remove_file(engines.join("llama/b1-cpu/.scriibe-verifie.json")).unwrap();
+    let calls = Calls::default();
+    install(&engines, &set, "b1", &world(), &calls).unwrap();
+    assert_eq!(*calls.fetched.borrow(), 1);
+    assert_eq!(std::fs::read(engines.join("llama/b1-cpu/llama-server")).unwrap(), b"programme");
+    assert_eq!(engine_update::verify_folder(&engines.join("llama/b1-cpu"), "llama-server", "llama.cpp"), Ok(()));
     let _ = std::fs::remove_dir_all(engines);
 }
 

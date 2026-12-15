@@ -289,8 +289,14 @@ pub fn install_beside(
         }
         return Ok(InstallState::AlreadyInstalled);
     }
-    // Un dossier gardé (précédent, mis de côté) qui ne passe pas la vérification n'est jamais remplacé en silence.
-    if target.exists() && state.installed.as_deref() != Some(folder.as_str()) && kept_folders(engines, id).contains(&folder) {
+    // Un dossier gardé (précédent, mis de côté) dont la marque ne correspond plus (modifié) n'est jamais remplacé en silence. Un dossier
+    // **sans aucune marque** (installé avant les marques : essai réel du 15/12, C3 tâche 8) n'a rien à examiner : l'installation demandée
+    // (le bouton a déjà montré source, taille et destination) le remplace par le zip vérifié.
+    if target.exists()
+        && read_mark(&target).is_some()
+        && state.installed.as_deref() != Some(folder.as_str())
+        && kept_folders(engines, id).contains(&folder)
+    {
         return Err(fail("le dossier gardé a été modifié : pas remplacé (réinstalle la version en service d'abord)".into()));
     }
     std::fs::create_dir_all(engines.join(id)).map_err(|e| fail(format!("dossier des moteurs ({e})")))?;
