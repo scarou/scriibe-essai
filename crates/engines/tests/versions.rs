@@ -337,6 +337,9 @@ fn a_kept_folder_that_is_intact_is_not_refused_when_the_zip_sum_of_the_manifest_
     let calls = Calls::default();
     assert_eq!(install(&engines, &set, "b1", &world(), &calls), Ok(InstallState::AlreadyInstalled));
     assert_eq!(*calls.fetched.borrow(), 0);
+    // Et la mise en service de cette version intacte réussit aussi, sans rien télécharger (essai du 15/12, 0.26.99).
+    put(&engines, &set, "b1", false, &world(), &calls).unwrap().unwrap();
+    assert_eq!(*calls.fetched.borrow(), 0);
     let _ = std::fs::remove_dir_all(engines);
 }
 

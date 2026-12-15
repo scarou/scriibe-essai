@@ -497,7 +497,7 @@ pub fn put_in_service(
         return Ok(None);
     }
     let target = managed::version_folder(engines, id, &engine.version, variant).ok_or_else(|| format!("{id} : version illisible"))?;
-    if !is_verified(&target, program, file) {
+    if !is_verified(&target, program, file) && !is_intact(&target, program) {
         return Err(format!("{id} {} n'est pas installée (ou a été modifiée) : installe-la d'abord", engine.version));
     }
     let Some(ready) = prepare_inner(engines, engine, system, variant, program, target_scriibe, io, false)? else { return Ok(None) };
@@ -622,7 +622,7 @@ fn prepare_inner(
     let target = managed::version_folder(engines, id, &engine.version, variant).ok_or_else(|| fail("dossier refusé".into()))?;
     let stage = engines.join(id).join(format!(".essai-{folder}"));
     // Un dossier déjà là n'est repris que si son contenu est vérifié (marque + programme inchangé), pas à son nom.
-    let kept = is_verified(&target, program, file);
+    let kept = is_verified(&target, program, file) || is_intact(&target, program);
     // Un dossier vérifié (gardé d'avant) est essayé tel quel ; sinon téléchargé, vérifié, décompressé dans un dossier d'essai.
     let tried: PathBuf = if kept {
         target.clone()
