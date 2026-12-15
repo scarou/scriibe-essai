@@ -285,7 +285,7 @@
                     {#if actions.reinstall}<button onclick={() => reinstall(row)} disabled={busy !== null || strictOffline}>{t('Réinstaller')}</button>{/if}
                     {#if actions.test}<button onclick={() => openTest(e.id, row)}>{t('Tester')}</button>{/if}
                     {#if actions.putInService}<button onclick={() => putInService(row)} disabled={busy !== null}>{t('Mettre en service')}</button>{/if}
-                    {#if p?.state === 'failed'}<div class="bad">{t('Échec : {error}', { error: p.error ?? '' })}</div>{/if}
+                    {#if p?.state === 'failed' && row.state !== 'in-service'}<div class="bad">{t('Échec : {error}', { error: p.error ?? '' })}</div>{/if}
                   {/if}
                 </div></td>
               </tr>

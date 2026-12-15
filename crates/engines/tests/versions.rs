@@ -324,6 +324,23 @@ fn a_version_that_is_not_installed_or_was_modified_is_not_put_in_service() {
 }
 
 #[test]
+fn a_kept_folder_that_is_intact_is_not_refused_when_the_zip_sum_of_the_manifest_changed() {
+    // D5 (essai du 15/12) : la CI reconstruit les zips à chaque Release ; une version gardée intacte, installée par une Release
+    // précédente (somme du zip de la marque différente de celle du manifeste), n'est ni refusée ni retéléchargée.
+    let (engines, set) = with_b1_in_service("gardee");
+    install(&engines, &set, "b2", &world(), &Calls::default()).unwrap();
+    put(&engines, &set, "b2", false, &world(), &Calls::default()).unwrap().unwrap();
+    let mark_path = engines.join("llama/b1-cpu/.scriibe-verifie.json");
+    let mut mark: serde_json::Value = serde_json::from_slice(&std::fs::read(&mark_path).unwrap()).unwrap();
+    mark["zip"] = serde_json::json!("0".repeat(64));
+    std::fs::write(&mark_path, serde_json::to_vec(&mark).unwrap()).unwrap();
+    let calls = Calls::default();
+    assert_eq!(install(&engines, &set, "b1", &world(), &calls), Ok(InstallState::AlreadyInstalled));
+    assert_eq!(*calls.fetched.borrow(), 0);
+    let _ = std::fs::remove_dir_all(engines);
+}
+
+#[test]
 fn a_kept_folder_that_no_longer_passes_is_never_replaced_silently() {
     let (engines, set) = with_b1_in_service("gardee");
     install(&engines, &set, "b2", &world(), &Calls::default()).unwrap();

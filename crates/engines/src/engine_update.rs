@@ -165,6 +165,18 @@ pub fn is_verified(folder: &Path, program: &str, file: &EngineFile) -> bool {
         && (mark.get("fichiers").is_none() || check_all_files(folder, &mark).is_ok())
 }
 
+/// Un dossier dont la marque porte la liste des fichiers et dont le programme et tous les fichiers sont intacts : sain, même si la
+/// somme du zip du manifeste courant n'est plus celle de la marque (la CI des moteurs reconstruit les zips à chaque Release : une
+/// version gardée, installée par une Release précédente, était refusée « modifiée » alors qu'elle était intacte, essai du 15/12, D5).
+fn is_intact(folder: &Path, program: &str) -> bool {
+    let Some(mark) = read_mark(folder) else { return false };
+    if mark.get("fichiers").is_none() {
+        return false;
+    }
+    let Ok(program_sum) = hash_file(&folder.join(program)) else { return false };
+    mark["programme"].as_str() == Some(program_sum.as_str()) && check_all_files(folder, &mark).is_ok()
+}
+
 /// Le message d'un moteur modifié depuis son installation, **avec ses valeurs** : la page le reconnaît par ce modèle
 /// (`langues/en/interface.json`, même texte).
 pub const MODIFIED: &str = "{engine} {version} a été modifié depuis son installation : réinstalle-le (Installation → Versions)";
@@ -282,7 +294,7 @@ pub fn install_beside(
     }
     let target = managed::version_folder(engines, id, &engine.version, variant).ok_or_else(|| fail("dossier refusé".into()))?;
     let state = rollback::read_state(engines, id);
-    if is_verified(&target, program, file) {
+    if is_verified(&target, program, file) || is_intact(&target, program) {
         if state.previous.as_deref() != Some(folder.as_str()) {
             set_installed(engines, id, Some(&folder)).map_err(|e| fail(format!("état illisible ({e})")))?;
             clean(engines, io.log);
