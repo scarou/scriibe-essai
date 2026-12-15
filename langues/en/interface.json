@@ -1124,7 +1124,6 @@
   "Rangé par Scriibe avant les moteurs gérés, version inconnue": "Stored by Scriibe before managed engines, version unknown",
   "Utiliser d’abord les moteurs du système (réglage avancé)": "Use the system engines first (advanced setting)",
   "Pour qui installe ou compile whisper.cpp et llama.cpp lui-même (Homebrew, /usr/bin, PATH) : ils passent alors avant les moteurs gérés et vérifiés par Scriibe. Pris en compte au prochain lancement de Scriibe.": "For those who install or build whisper.cpp and llama.cpp themselves (Homebrew, /usr/bin, PATH): they then come before the engines managed and verified by Scriibe. Takes effect the next time Scriibe starts.",
-  "{version} est en service ; la version précédente {previous} est gardée.": "{version} is in service; the previous version {previous} is kept.",
   "Essaie d’abord la version précédente avec tes modèles ; si elle ne passe pas l’essai, rien ne change.": "First tries the previous version with your models; if it does not pass the trial, nothing changes.",
   "Essai en cours…": "Trial in progress…",
   "Revenir à {engine} {version} ?": "Go back to {engine} {version}?",
@@ -1677,5 +1676,7 @@
   "Réinstaller": "Reinstall",
   "Hors ligne strict : télécharger un moteur va sur Internet. Décoche « Hors ligne strict » (Moteurs et modèles) pour le faire.": "Strict offline: downloading an engine goes to the Internet. Untick “Strict offline” (Engines and models) to do it.",
   "Hors ligne strict : installer ou réinstaller une version va sur Internet ; décoche l’option pour le faire.": "Strict offline: installing or reinstalling a version goes to the Internet; untick the option to do it.",
-  "Résumé sur {total} phrases. Chaque ligne se lit « version en service → version testée ».": "Summary over {total} phrases. Each line reads “version in service → version tested”."
+  "Résumé sur {total} phrases. Chaque ligne se lit « version en service → version testée ».": "Summary over {total} phrases. Each line reads “version in service → version tested”.",
+  "{version} est déjà sur cet ordinateur : rien à télécharger.": "{version} is already on this computer: nothing to download.",
+  "La version précédente {previous} est gardée.": "The previous version {previous} is kept."
 }
