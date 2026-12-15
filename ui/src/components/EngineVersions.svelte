@@ -86,7 +86,8 @@
   const reinstall = (row: VersionRow) => fetchVersion(installId(row, false), t('Réinstaller'));
   const backToDefault = (id: EngineId) => {
     const def = rows[id].find((r) => r.default && r.program);
-    if (def?.program) void fetchVersion(def.program, t('Revenir à la version par défaut'), tryFirst());
+    // `programme@version` (et non le programme seul) : l'avancement et l'échec s'affichent alors sur la ligne de cette version.
+    if (def?.program) void fetchVersion(installId(def, false), t('Revenir à la version par défaut'), tryFirst());
   };
 
   function openTest(id: EngineId, row: VersionRow) {
