@@ -408,7 +408,12 @@ pub fn version_states(
                 } else {
                     "in-service"
                 }
-            } else if is(&state.previous) && engines.join(id).join(folder.as_deref().unwrap_or_default()).is_dir() {
+            } else if is(&state.previous)
+                && folder.as_ref().is_some_and(|f| verify_folder(&engines.join(id).join(f), program, id).is_ok())
+                && engines.join(id).join(folder.as_deref().unwrap_or_default()).is_dir()
+            {
+                // « Précédente, gardée » seulement si le dossier est sain : un dossier d'avant les marques ne peut pas servir au retour,
+                // la carte le dit « à télécharger » (essai réel du 15/12, C3 tâche 8).
                 "previous"
             } else if folder.as_ref().is_some_and(|f| engines.join(id).join(f).join(VERIFIED_FILE).is_file()) {
                 "installed"

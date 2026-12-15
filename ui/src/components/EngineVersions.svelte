@@ -247,7 +247,7 @@
                 <td>{row.label}</td>
                 <td class="muted">{marks(row, t).join(' · ')}</td>
                 <td class={row.state === 'in-service' ? 'ok' : row.state === 'damaged' ? 'bad' : ''}>{stateLabel(row, t)}</td>
-                <td class="buttons">
+                <td><div class="buttons">
                   {#if p?.state === 'running'}
                     <span class="muted">{mo(p.done ?? 0)} / {mo(p.total ?? 0)} ({percent(p.done ?? 0, p.total ?? 0)} %)</span>
                   {:else}
@@ -257,7 +257,7 @@
                     {#if actions.putInService}<button onclick={() => putInService(row)} disabled={busy !== null}>{t('Mettre en service')}</button>{/if}
                     {#if p?.state === 'failed'}<div class="bad">{t('Échec : {error}', { error: p.error ?? '' })}</div>{/if}
                   {/if}
-                </td>
+                </div></td>
               </tr>
             {/each}
           </tbody>

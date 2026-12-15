@@ -446,6 +446,13 @@ fn each_version_shows_its_state_on_this_computer() {
     assert_eq!(states(&engines), ["in-service", "installed", "to-download"]);
     put(&engines, &set, "b2", false, &world(), &Calls::default()).unwrap().unwrap();
     assert_eq!(states(&engines), ["previous", "in-service", "to-download"]);
+    // Une « précédente » d'avant les marques ne peut pas servir au retour : la carte la dit à télécharger, pas « gardée ».
+    let mark = engines.join("llama/b1-cpu/.scriibe-verifie.json");
+    let kept = std::fs::read(&mark).unwrap();
+    std::fs::remove_file(&mark).unwrap();
+    assert_eq!(states(&engines), ["to-download", "in-service", "to-download"]);
+    std::fs::write(&mark, kept).unwrap();
+    assert_eq!(states(&engines), ["previous", "in-service", "to-download"]);
     let _ = std::fs::remove_dir_all(engines);
 }
 
