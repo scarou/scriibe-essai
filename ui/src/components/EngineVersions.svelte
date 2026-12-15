@@ -175,15 +175,16 @@
         {/each}
       </tbody>
     </table>
+    <p>{t('Résumé sur {total} phrases. Chaque ligne se lit « version en service → version testée ».', { total: r.summary.of })}</p>
     <ul>
-      <li>{t('Durée médiane : {a} → {b}', { a: seconds(r.summary.a.median_millis, fmt), b: seconds(r.summary.b.median_millis, fmt) })}</li>
+      <li>{t('Durée médiane par phrase : {a} → {b}', { a: seconds(r.summary.a.median_millis, fmt), b: seconds(r.summary.b.median_millis, fmt) })}</li>
       {#if id === 'llama'}
-        <li>{t('Vitesse médiane : {a} → {b} jetons/s', { a: speed(r.summary.a.median_speed), b: speed(r.summary.b.median_speed) })}</li>
-        <li>{t('Garde-fous de Scriibe : {a} → {b} sorties acceptées sur {total}', { a: r.summary.accepted_a ?? 0, b: r.summary.accepted_b ?? 0, total: r.summary.of })}</li>
+        <li>{t('Vitesse médiane de génération : {a} → {b} jetons/s', { a: speed(r.summary.a.median_speed), b: speed(r.summary.b.median_speed) })}</li>
+        <li>{t('Garde-fous de Scriibe (sorties jugées utilisables) : {a} → {b} sur {total}', { a: r.summary.accepted_a ?? 0, b: r.summary.accepted_b ?? 0, total: r.summary.of })}</li>
       {:else if !r.silence_only}
         <li>{t('Mots justes : {a} → {b}', { a: percentOf(r.summary.right_a), b: percentOf(r.summary.right_b) })}</li>
       {/if}
-      <li>{t('Textes identiques : {n} sur {total}', { n: r.summary.identical, total: r.summary.of })}</li>
+      <li>{t('Textes identiques (les deux versions écrivent la même chose) : {n} sur {total}', { n: r.summary.identical, total: r.summary.of })}</li>
     </ul>
     <p class="muted">{t('Pas de verdict : c’est à toi de juger. Le résultat reste en mémoire jusqu’à la fermeture de Scriibe.')}</p>
   </div>

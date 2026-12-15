@@ -17,11 +17,11 @@
   "mots justes : {share}": "palabras acertadas: {share}",
   "écartée par le garde-fou": "descartada por la salvaguarda",
   "texte différent": "texto distinto",
-  "Durée médiane : {a} → {b}": "Duración mediana: {a} → {b}",
-  "Vitesse médiane : {a} → {b} jetons/s": "Velocidad mediana: {a} → {b} tokens/s",
-  "Garde-fous de Scriibe : {a} → {b} sorties acceptées sur {total}": "Salvaguardas de Scriibe: {a} → {b} salidas aceptadas de {total}",
+  "Durée médiane par phrase : {a} → {b}": "Duración mediana por frase: {a} → {b}",
+  "Vitesse médiane de génération : {a} → {b} jetons/s": "Velocidad mediana de generación: {a} → {b} tokens/s",
+  "Garde-fous de Scriibe (sorties jugées utilisables) : {a} → {b} sur {total}": "Salvaguardas de Scriibe (salidas juzgadas utilizables): {a} → {b} de {total}",
   "Mots justes : {a} → {b}": "Palabras acertadas: {a} → {b}",
-  "Textes identiques : {n} sur {total}": "Textos idénticos: {n} de {total}",
+  "Textes identiques (les deux versions écrivent la même chose) : {n} sur {total}": "Textos idénticos (ambas versiones escriben lo mismo): {n} de {total}",
   "Pas de verdict : c’est à toi de juger. Le résultat reste en mémoire jusqu’à la fermeture de Scriibe.": "Sin veredicto: te toca juzgar a ti. El resultado se queda en memoria hasta que cierres Scriibe.",
   "Tester {version} contre la version en service": "Probar {version} frente a la versión en uso",
   "Les phrases types de l’essai des modes (mode Simple, langue de dictée en cours) passent avec tes réglages par la version en service, puis par celle-ci. Rien n’est changé.": "Las frases tipo de la prueba de los modos (modo Simple, idioma de dictado actual) pasan con tus ajustes por la versión en uso y luego por esta. No se cambia nada.",
@@ -1688,5 +1688,6 @@
   "en service, refusée : à réinstaller": "en servicio, rechazada: reinstálala",
   "Réinstaller": "Reinstalar",
   "Hors ligne strict : télécharger un moteur va sur Internet. Décoche « Hors ligne strict » (Moteurs et modèles) pour le faire.": "Sin conexión estricta: descargar un motor va a Internet. Desmarca «Sin conexión estricta» (Motores y modelos) para hacerlo.",
-  "Hors ligne strict : installer ou réinstaller une version va sur Internet ; décoche l’option pour le faire.": "Sin conexión estricta: instalar o reinstalar una versión va a Internet; desmarca la opción para hacerlo."
+  "Hors ligne strict : installer ou réinstaller une version va sur Internet ; décoche l’option pour le faire.": "Sin conexión estricta: instalar o reinstalar una versión va a Internet; desmarca la opción para hacerlo.",
+  "Résumé sur {total} phrases. Chaque ligne se lit « version en service → version testée ».": "Resumen de {total} frases. Cada línea se lee «versión en servicio → versión probada»."
 }
