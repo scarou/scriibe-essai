@@ -341,7 +341,7 @@ pub fn versions_view(id: &str) -> serde_json::Value {
     let current = managed::current_folder(std::fs::read_to_string(engines.join(CURRENT_ENGINES_FILE)).ok().as_deref(), id);
     let variant = current.as_deref().and_then(|f| managed::describe_folder(f).1).unwrap_or_else(default_variant);
     let choice = engine_update::read_choice(&engines, id);
-    let rows = engine_update::version_states(&engines, id, &variant, &managed::embedded_versions(id));
+    let rows = engine_update::version_states(&engines, id, &variant, program_name(id), &managed::embedded_versions(id));
     // Le bouton du programme de cette variante sur ce système (`llama-server-mac`…) : c'est son identifiant que les actions envoient.
     let program = super::catalog::ITEMS
         .iter()

@@ -1672,5 +1672,7 @@
   "aucun modèle chargé dans Unsloth Desktop": "no model loaded in Unsloth Desktop",
   "Clé d'Unsloth Desktop refusée : vérifie-la dans Moteurs et modèles": "Unsloth Desktop key refused: check it in Engines and models",
   "Unsloth Desktop ouvert · modèle chargé : {model}": "Unsloth Desktop is open · loaded model: {model}",
-  "L'adresse d'Unsloth Desktop doit être celle de cet ordinateur (127.0.0.1 ou localhost) : la clé n'est jamais envoyée ailleurs. Corrige-la dans Moteurs et modèles.": "Unsloth Desktop's address must be this computer's (127.0.0.1 or localhost): the key is never sent anywhere else. Fix it in Engines and models."
+  "L'adresse d'Unsloth Desktop doit être celle de cet ordinateur (127.0.0.1 ou localhost) : la clé n'est jamais envoyée ailleurs. Corrige-la dans Moteurs et modèles.": "Unsloth Desktop's address must be this computer's (127.0.0.1 or localhost): the key is never sent anywhere else. Fix it in Engines and models.",
+  "en service, refusée : à réinstaller": "in service, refused: reinstall it",
+  "Réinstaller": "Reinstall"
 }

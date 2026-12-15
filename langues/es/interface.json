@@ -1684,5 +1684,7 @@
   "aucun modèle chargé dans Unsloth Desktop": "ningún modelo cargado en Unsloth Desktop",
   "Clé d'Unsloth Desktop refusée : vérifie-la dans Moteurs et modèles": "Clave de Unsloth Desktop rechazada: compruébala en Motores y modelos",
   "Unsloth Desktop ouvert · modèle chargé : {model}": "Unsloth Desktop abierto · modelo cargado: {model}",
-  "L'adresse d'Unsloth Desktop doit être celle de cet ordinateur (127.0.0.1 ou localhost) : la clé n'est jamais envoyée ailleurs. Corrige-la dans Moteurs et modèles.": "La dirección de Unsloth Desktop debe ser la de este equipo (127.0.0.1 o localhost): la clave nunca se envía a otro sitio. Corrígela en Motores y modelos."
+  "L'adresse d'Unsloth Desktop doit être celle de cet ordinateur (127.0.0.1 ou localhost) : la clé n'est jamais envoyée ailleurs. Corrige-la dans Moteurs et modèles.": "La dirección de Unsloth Desktop debe ser la de este equipo (127.0.0.1 o localhost): la clave nunca se envía a otro sitio. Corrígela en Motores y modelos.",
+  "en service, refusée : à réinstaller": "en servicio, rechazada: reinstálala",
+  "Réinstaller": "Reinstalar"
 }

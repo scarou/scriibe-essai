@@ -431,8 +431,9 @@ fn each_version_shows_its_state_on_this_computer() {
         .enumerate()
         .map(|(i, e)| managed::ListedVersion { version: e.version.clone(), label: e.label.clone(), is_default: i == 0, recommended: false })
         .collect();
-    let states =
-        |engines: &Path| engine_update::version_states(engines, "llama", "cpu", &listed).into_iter().map(|(_, s)| s).collect::<Vec<_>>();
+    let states = |engines: &Path| {
+        engine_update::version_states(engines, "llama", "cpu", "llama-server", &listed).into_iter().map(|(_, s)| s).collect::<Vec<_>>()
+    };
     assert_eq!(states(&engines), ["in-service", "to-download", "to-download"]);
     install(&engines, &set, "b2", &world(), &Calls::default()).unwrap();
     assert_eq!(states(&engines), ["in-service", "installed", "to-download"]);
@@ -449,4 +450,51 @@ fn the_new_messages_are_templates_the_page_can_translate() {
             assert!(table.contains(&format!("{}:", serde_json::to_string(template).unwrap())), "modèle absent : {template}");
         }
     }
+}
+
+/// Essai réel du 15/12 (C3 tâche 8) : un moteur installé avant les marques (whisper b5907 du 30/11) était refusé sans réparation.
+/// La page le montre « à réinstaller » ; « Réinstaller » le retélécharge, le marque, et le lance de nouveau.
+#[test]
+fn an_engine_in_service_that_is_refused_can_be_reinstalled_and_a_healthy_one_is_left_alone() {
+    let (engines, set) = with_b1_in_service("reinstaller");
+    let listed: Vec<managed::ListedVersion> = set
+        .versions("llama")
+        .iter()
+        .enumerate()
+        .map(|(i, e)| managed::ListedVersion { version: e.version.clone(), label: e.label.clone(), is_default: i == 0, recommended: false })
+        .collect();
+    let state = |engines: &Path| engine_update::version_states(engines, "llama", "cpu", "llama-server", &listed)[0].1;
+    let repair = |w: &World, calls: &Calls| {
+        let log = MemoryLog::default();
+        run(w, calls, &log, |io, free| {
+            engine_update::repair_in_service(&engines, &engine(&set, "b1"), "linux-x64", "cpu", "llama-server", free, io)
+        })
+    };
+    // Sain : rien n'est téléchargé.
+    let calls = Calls::default();
+    assert_eq!(state(&engines), "in-service");
+    assert_eq!(repair(&world(), &calls), Ok(false));
+    assert_eq!(*calls.fetched.borrow(), 0);
+    // Sans marque (installé avant les marques) : refusé, donc « damaged » ; mauvaise somme : rien ne change.
+    let mark = engines.join("llama/b1-cpu/.scriibe-verifie.json");
+    std::fs::remove_file(&mark).unwrap();
+    assert_eq!(state(&engines), "damaged");
+    let bad = World { fetch: Ok(b"pas le zip".to_vec()), ..world() };
+    assert!(repair(&bad, &Calls::default()).is_err());
+    assert_eq!(state(&engines), "damaged", "somme fausse : le dossier refusé reste tel quel");
+    assert!(tree(&engines).iter().all(|n| !n.starts_with(".essai")), "pas de dossier d'essai laissé");
+    // Réinstallé : marque posée, le serveur a été arrêté, la version reste en service.
+    let calls = Calls::default();
+    assert_eq!(repair(&world(), &calls), Ok(true));
+    assert_eq!(*calls.stopped.borrow(), 1);
+    assert_eq!(state(&engines), "in-service");
+    assert_eq!(engine_update::verify_folder(&engines.join("llama/b1-cpu"), "llama-server", "llama.cpp"), Ok(()));
+    assert_eq!(current(&engines).as_deref(), Some("b1-cpu"));
+    // Une version qui n'est pas en service n'est jamais « réparée ».
+    let log = MemoryLog::default();
+    let other = run(&world(), &Calls::default(), &log, |io, free| {
+        engine_update::repair_in_service(&engines, &engine(&set, "b2"), "linux-x64", "cpu", "llama-server", free, io)
+    });
+    assert_eq!(other, Ok(false));
+    let _ = std::fs::remove_dir_all(engines);
 }

@@ -83,6 +83,7 @@
   const tryFirst = () => t('Scriibe essaie d’abord cette version avec tes modèles ; si elle ne les lit pas, rien ne change. Le changement joue à la prochaine dictée.');
   const install = (row: VersionRow) => fetchVersion(installId(row, true), t('Installer'));
   const putInService = (row: VersionRow) => fetchVersion(installId(row, false), t('Mettre en service'), tryFirst());
+  const reinstall = (row: VersionRow) => fetchVersion(installId(row, false), t('Réinstaller'));
   const backToDefault = (id: EngineId) => {
     const def = rows[id].find((r) => r.default && r.program);
     if (def?.program) void fetchVersion(def.program, t('Revenir à la version par défaut'), tryFirst());
@@ -244,12 +245,13 @@
               <tr>
                 <td>{row.label}</td>
                 <td class="muted">{marks(row, t).join(' · ')}</td>
-                <td class={row.state === 'in-service' ? 'ok' : ''}>{stateLabel(row, t)}</td>
+                <td class={row.state === 'in-service' ? 'ok' : row.state === 'damaged' ? 'bad' : ''}>{stateLabel(row, t)}</td>
                 <td class="buttons">
                   {#if p?.state === 'running'}
                     <span class="muted">{mo(p.done ?? 0)} / {mo(p.total ?? 0)} ({percent(p.done ?? 0, p.total ?? 0)} %)</span>
                   {:else}
                     {#if actions.install}<button onclick={() => install(row)} disabled={busy !== null}>{t('Installer')}</button>{/if}
+                    {#if actions.reinstall}<button onclick={() => reinstall(row)} disabled={busy !== null}>{t('Réinstaller')}</button>{/if}
                     {#if actions.test}<button onclick={() => openTest(e.id, row)}>{t('Tester')}</button>{/if}
                     {#if actions.putInService}<button onclick={() => putInService(row)} disabled={busy !== null}>{t('Mettre en service')}</button>{/if}
                     {#if p?.state === 'failed'}<div class="bad">{t('Échec : {error}', { error: p.error ?? '' })}</div>{/if}
