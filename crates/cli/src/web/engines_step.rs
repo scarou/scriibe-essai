@@ -164,7 +164,14 @@ pub fn installer(app: Arc<App>) -> downloads::EngineInstaller {
         let rt = runtime(log.clone());
         let data = app.config.folder().to_path_buf();
         let folder = engines.join(&install.id);
-        let fetch = |file: &managed::EngineFile| downloads::fetch_engine_zip(&install.url, file, &folder, progress);
+        // Hors ligne strict : aucun programme de moteur ne se télécharge, même sur clic (demande de l'auteur, essai réel du 15/12, C3 tâche 8).
+        let strict = settings.strict_offline;
+        let fetch = |file: &managed::EngineFile| {
+            if strict {
+                return Err(scriibe_core::offline::ENGINE_DOWNLOAD.to_string());
+            }
+            downloads::fetch_engine_zip(&install.url, file, &folder, progress)
+        };
         let extract = |bytes: &[u8], dest: &Path, root: Option<&str>| downloads::unpack_engine(bytes, dest, root);
         let stop_running = |id: &str| stop_if_idle(&app, id);
         let try_it =

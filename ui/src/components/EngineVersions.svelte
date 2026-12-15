@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
   import Card from './Card.svelte';
   import { confirmBox, notice } from '../lib/dialog.svelte';
-  import { api, type DownloadProgress } from '../lib/api';
+  import { api, openLink, type DownloadProgress } from '../lib/api';
   import { fmt, mo, when } from '../lib/display.svelte';
   import { t } from '../lib/i18n.svelte';
   import { percent } from '../lib/format';
@@ -226,7 +226,7 @@
     <td>{#if stable}{releaseLine('stable', seen, when, t)}{:else}—{/if}</td>
     <td>{releaseLine('latest', seen, when, t)}</td>
     <td>
-      {#if seen?.latest?.url}<a href={seen.latest.url} target="_blank" rel="noreferrer">{t('Voir sur GitHub')}</a>{/if}
+      {#if seen?.latest?.url}{@const link = seen.latest.url}<a href={link} onclick={(e) => openLink(e, link)}>{t('Voir sur GitHub')}</a>{/if}
     </td>
   </tr>
 {/snippet}
@@ -250,8 +250,8 @@
                   {#if p?.state === 'running'}
                     <span class="muted">{mo(p.done ?? 0)} / {mo(p.total ?? 0)} ({percent(p.done ?? 0, p.total ?? 0)} %)</span>
                   {:else}
-                    {#if actions.install}<button onclick={() => install(row)} disabled={busy !== null}>{t('Installer')}</button>{/if}
-                    {#if actions.reinstall}<button onclick={() => reinstall(row)} disabled={busy !== null}>{t('Réinstaller')}</button>{/if}
+                    {#if actions.install}<button onclick={() => install(row)} disabled={busy !== null || strictOffline}>{t('Installer')}</button>{/if}
+                    {#if actions.reinstall}<button onclick={() => reinstall(row)} disabled={busy !== null || strictOffline}>{t('Réinstaller')}</button>{/if}
                     {#if actions.test}<button onclick={() => openTest(e.id, row)}>{t('Tester')}</button>{/if}
                     {#if actions.putInService}<button onclick={() => putInService(row)} disabled={busy !== null}>{t('Mettre en service')}</button>{/if}
                     {#if p?.state === 'failed'}<div class="bad">{t('Échec : {error}', { error: p.error ?? '' })}</div>{/if}
@@ -261,6 +261,7 @@
             {/each}
           </tbody>
         </table>
+        {#if strictOffline}<p class="muted">{t('Hors ligne strict : installer ou réinstaller une version va sur Internet ; décoche l’option pour le faire.')}</p>{/if}
         {#if canReturnToDefault(rows[e.id])}
           <button onclick={() => backToDefault(e.id)} disabled={busy !== null}>{t('Revenir à la version par défaut')}</button>
         {/if}

@@ -1686,5 +1686,7 @@
   "Unsloth Desktop ouvert · modèle chargé : {model}": "Unsloth Desktop abierto · modelo cargado: {model}",
   "L'adresse d'Unsloth Desktop doit être celle de cet ordinateur (127.0.0.1 ou localhost) : la clé n'est jamais envoyée ailleurs. Corrige-la dans Moteurs et modèles.": "La dirección de Unsloth Desktop debe ser la de este equipo (127.0.0.1 o localhost): la clave nunca se envía a otro sitio. Corrígela en Motores y modelos.",
   "en service, refusée : à réinstaller": "en servicio, rechazada: reinstálala",
-  "Réinstaller": "Reinstalar"
+  "Réinstaller": "Reinstalar",
+  "Hors ligne strict : télécharger un moteur va sur Internet. Décoche « Hors ligne strict » (Moteurs et modèles) pour le faire.": "Sin conexión estricta: descargar un motor va a Internet. Desmarca «Sin conexión estricta» (Motores y modelos) para hacerlo.",
+  "Hors ligne strict : installer ou réinstaller une version va sur Internet ; décoche l’option pour le faire.": "Sin conexión estricta: instalar o reinstalar una versión va a Internet; desmarca la opción para hacerlo."
 }
